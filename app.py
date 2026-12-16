@@ -27,6 +27,7 @@ except Exception:
 
 API_KEY = os.getenv("GROQ_API_KEY")
 HOTKEY = os.getenv("HOTKEY", "f9")  # default hotkey: F9 (press-and-hold)
+LANGUAGE = os.getenv("LANGUAGE", "pl")
 
 # audio defaults
 SR = 44100
@@ -105,6 +106,7 @@ def transcribe_with_groq(audio_path: str):
             file=(filename, audio_bytes),
             model=primary_model,
             temperature=0,
+            language=LANGUAGE,
             response_format="verbose_json",
         )
     except Exception as e:
@@ -122,6 +124,7 @@ def transcribe_with_groq(audio_path: str):
                 file=(filename, audio_bytes),
                 model=fallback_model,
                 temperature=0,
+                language=LANGUAGE,
                 response_format="verbose_json",
             )
         else:
